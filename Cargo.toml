@@ -1,0 +1,14 @@
+[package]
+name = "source2_toolsystem2_template"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Minimal Rust cdylib template implementing the Source 2 ToolSystem2_001 plugin interface."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
