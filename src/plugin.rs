@@ -49,6 +49,12 @@ pub trait ToolPlugin: Send + Sync + 'static {
     fn has_unsaved_changes(&self) -> bool {
         false
     }
+
+    /// Optional SVG icon markup for the Workshop Tools button
+    /// (for example `Some(include_str!("../assets/icon.svg"))`).
+    fn tool_icon_svg(&self) -> Option<&'static str> {
+        None
+    }
 }
 
 /// C++-ABI-compatible host object wrapping a [`ToolPlugin`] implementation.
@@ -97,6 +103,11 @@ impl<P: ToolPlugin> ToolSystemHost<P> {
     /// Returns a reference to the inner plugin instance.
     pub fn plugin(&self) -> &P {
         &self.plugin
+    }
+
+    /// Returns the optional SVG icon markup provided by [`ToolPlugin::tool_icon_svg`].
+    pub fn icon_svg(&self) -> Option<&'static str> {
+        self.plugin.tool_icon_svg()
     }
 }
 
