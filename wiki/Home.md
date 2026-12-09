@@ -7,6 +7,7 @@ This project is a native **Source 2 Workshop Tool** plugin template written in R
 ## Pages
 
 - [[Getting Started|Getting-Started]] — Building the DLL, installing into Source 2 (`-tools`), and running tests
+- [[Custom Plugin Example|Custom-Plugin-Example]] — Step-by-step walkthrough of `ToolPlugin` and `export_tool_system!`
 - [[VTable & ABI Reference|VTable-ABI]] — 17-slot `ToolSystem2_001` vtable layout, `CreateInterface` contract, and threading model
 
 ## Quick Links

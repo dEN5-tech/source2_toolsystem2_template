@@ -13,6 +13,8 @@ source2_toolsystem2_template/
 │       └── ci.yml              # GitHub Actions CI (fmt, clippy, test, release build, doc)
 ├── docs/
 │   └── ARCHITECTURE.md         # ABI layout, lifecycle, and threading model
+├── examples/
+│   └── custom_plugin.rs      # Runnable ToolPlugin + export_tool_system! example
 ├── src/
 │   ├── lib.rs                  # Crate root & public FFI re-exports
 │   ├── tool_system.rs          # 17-slot ToolSystem2_001 vtable & CreateInterface export
@@ -47,6 +49,9 @@ cargo build --release
 
 # Run tests
 cargo test
+
+# Run the custom plugin example
+cargo run --example custom_plugin
 
 # Generate API documentation
 cargo doc --no-deps --open
