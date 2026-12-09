@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="S2">
+  <!-- Window frame -->
+  <rect x="8" y="8" width="112" height="112" rx="16" fill="#181a20" stroke="#303642" stroke-width="4" />
+  <!-- Window title bar -->
+  <path d="M12 24a12 12 0 0 1 12-12h80a12 12 0 0 1 12 12v10H12V24z" fill="#232730" />
+  <circle cx="26" cy="23" r="3.5" fill="#e44d26" />
+  <circle cx="38" cy="23" r="3.5" fill="#4b5263" />
+  <circle cx="50" cy="23" r="3.5" fill="#4b5263" />
+  <!-- Two letters: S2 -->
+  <text
+    x="64"
+    y="90"
+    text-anchor="middle"
+    font-family="Segoe UI, system-ui, -apple-system, sans-serif"
+    font-size="52"
+    font-weight="700"
+    letter-spacing="-1"
+    fill="#f0f2f5"
+  >S2</text>
+</svg>

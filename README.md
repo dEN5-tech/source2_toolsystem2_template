@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.svg" alt="source2_toolsystem2_template icon" width="96" height="96" />
+</p>
+
 # source2_toolsystem2_template
 
 Native **Source 2 Workshop Tool** plugin shim written in Rust, exposing Valve's `ToolSystem2_001` interface via the canonical `CreateInterface` DLL export.
@@ -11,6 +15,8 @@ source2_toolsystem2_template/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml              # GitHub Actions CI (fmt, clippy, test, release build, doc)
+├── assets/
+│   └── icon.svg              # Minimalist SVG icon (S2 in window frame)
 ├── docs/
 │   └── ARCHITECTURE.md         # ABI layout, lifecycle, and threading model
 ├── examples/
