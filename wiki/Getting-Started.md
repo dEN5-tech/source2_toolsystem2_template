@@ -32,6 +32,19 @@ cargo doc --no-deps --open
    ```text
    game/bin/win64/tools/source2_toolsystem2_template.dll
    ```
-   *(or `game/dota2_addons/<addon>/bin/win64/tools/` depending on your title/addon).*
-3. Launch the game with `-tools`.
-4. The engine enumerates DLLs in `tools/` and calls `CreateInterface("ToolSystem2_001", &rc)` to load the plugin.
+3. Register the tool and its Asset Browser button icon in `game/bin/sdkenginetools.txt` inside the `m_EngineTools` array:
+   ```text
+   {
+       m_Name = "my_tool"
+       m_FriendlyName = "My Source 2 Tool"
+       m_Library = "tools/source2_toolsystem2_template.dll"
+       m_ToolIcon = "game:tools/images/my_tool/appicon.png"
+       m_bIsSecondaryTool = true
+       m_bIsWorkshopItemTool = false
+       m_LimitToMods = [  ]
+       m_AssetTypes = [  ]
+   }
+   ```
+   *(Place the icon file under `game/tools/images/my_tool/appicon.png` or `.ico`.)*
+4. Launch the game with `-tools`.
+5. The engine loads `m_Library` (relative to `game/bin/win64/`) and calls `CreateInterface("ToolSystem2_001", &rc)` (or `m_InterfaceName` if specified).

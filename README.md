@@ -73,8 +73,20 @@ cargo doc --no-deps --open
    ```text
    game/bin/win64/tools/source2_toolsystem2_template.dll
    ```
-   *(or `game/dota2_addons/<addon>/bin/win64/tools/` depending on your game/addon setup).*
-3. Launch the game with `-tools`. The engine will call `CreateInterface("ToolSystem2_001", &rc)` on startup.
+3. Register the DLL (and optional button icon) in `game/bin/sdkenginetools.txt` under `m_EngineTools`:
+   ```text
+   {
+       m_Name = "my_tool"
+       m_FriendlyName = "My Source 2 Tool"
+       m_Library = "tools/source2_toolsystem2_template.dll"
+       m_ToolIcon = "game:tools/images/my_tool/appicon.png"
+       m_bIsSecondaryTool = true
+       m_bIsWorkshopItemTool = false
+       m_LimitToMods = [  ]
+       m_AssetTypes = [  ]
+   }
+   ```
+4. Launch the game with `-tools`. The engine will load `m_Library` and call `CreateInterface("ToolSystem2_001", &rc)` (or `m_InterfaceName` if overridden).
 
 ## Documentation
 
