@@ -7,8 +7,10 @@
 pub mod cdp_server;
 pub mod panorama_hook;
 pub mod panorama_runtime;
+pub mod plugin;
 pub mod server;
 pub mod settings_ui;
 pub mod tool_system;
 
+pub use plugin::{ToolPlugin, ToolSystemHost};
 pub use tool_system::{CreateInterface, ToolSystem2Obj, ToolSystem2VTable};

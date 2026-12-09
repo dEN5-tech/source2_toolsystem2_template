@@ -181,7 +181,8 @@ static TOOL_SYSTEM_OBJ: SyncToolSystemObj = SyncToolSystemObj(UnsafeCell::new(To
 ///
 /// - `p_name`, if non-null, must point to a valid NUL-terminated C string.
 /// - `p_return_code`, if non-null, must be valid for writing a 4-byte `i32`.
-#[unsafe(no_mangle)]
+#[allow(non_snake_case)]
+#[cfg_attr(feature = "export-default", unsafe(no_mangle))]
 pub unsafe extern "C" fn CreateInterface(
     p_name: *const c_char,
     p_return_code: *mut i32,

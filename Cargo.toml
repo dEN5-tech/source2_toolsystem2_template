@@ -1,6 +1,6 @@
 [package]
 name = "source2_toolsystem2_template"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Native Source 2 Workshop Tool plugin shim in Rust exposing ToolSystem2_001 via CreateInterface"
@@ -21,6 +21,10 @@ name = "source2_toolsystem2_template"
 # `cdylib` produces the Windows `.dll` loaded by Source 2 (`-tools`);
 # `rlib` allows Rust integration tests in `tests/` to link against the crate.
 crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+export-default = []
 
 [dependencies]
 
