@@ -6,7 +6,6 @@ rust-version = "1.85"
 description = "Native Source 2 Workshop Tool plugin shim in Rust exposing ToolSystem2_001 via CreateInterface"
 license = "MIT"
 repository = "https://github.com/dEN5-tech/source2_toolsystem2_template"
-homepage = "https://github.com/dEN5-tech/source2_toolsystem2_template"
 documentation = "https://docs.rs/source2_toolsystem2_template"
 readme = "README.md"
 keywords = ["source2", "dota2", "cs2", "ffi", "workshop-tools"]
