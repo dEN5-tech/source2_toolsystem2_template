@@ -1,60 +1,76 @@
-# Source 2 `ToolSystem2_001` Rust Plugin Template
+# source2_toolsystem2_template
 
-A minimal, zero-dependency Rust (`cdylib`) template demonstrating how to implement and export the Source 2 `ToolSystem2_001` interface via `CreateInterface` for Workshop Tools.
+Native **Source 2 Workshop Tool** plugin shim written in Rust, exposing Valve's `ToolSystem2_001` interface via the canonical `CreateInterface` DLL export.
 
-## Disclaimer
+This allows a Rust `cdylib` (`.dll`) to be discovered and loaded by Source 2 (`-tools`) as a first-class Workshop Tool alongside Hammer and VRAD—without external DLL injection.
 
-> **IMPORTANT:** This repository is an independent, community-created interoperability template provided strictly for **educational and research purposes**.
->
-> - It is **not** affiliated with, sponsored by, or endorsed by Valve Corporation.
-> - It contains **no** proprietary Valve source code, binaries, or game assets.
-> - The `ToolSystem2_001` vtable layout is documented purely for interoperability with Workshop Tools on Windows x64 (`win64`).
-> - **Use at your own risk.** Game updates may alter internal engine interfaces, ABI layouts, or loading behavior without notice. Do not use this template to violate any game's Terms of Service or EULA.
+## Project Structure
 
----
+```text
+source2_toolsystem2_template/
+├── .github/
+│   └── workflows/
+│       └── ci.yml              # GitHub Actions CI (fmt, clippy, test, release build, doc)
+├── docs/
+│   └── ARCHITECTURE.md         # ABI layout, lifecycle, and threading model
+├── src/
+│   ├── lib.rs                  # Crate root & public FFI re-exports
+│   ├── tool_system.rs          # 17-slot ToolSystem2_001 vtable & CreateInterface export
+│   ├── server.rs               # Control / RPC server & main-thread job queue
+│   ├── cdp_server.rs           # Chrome DevTools Protocol (CDP) server for Panorama
+│   ├── panorama_hook.rs        # Native Panorama hook lifecycle
+│   ├── panorama_runtime.rs     # Panorama console log listener
+│   └── settings_ui.rs          # Tool settings window trigger
+├── tests/
+│   └── create_interface.rs     # Integration tests for CreateInterface & vtable ABI
+├── wiki/                     # Ready-to-publish GitHub Wiki pages
+│   ├── Home.md
+│   ├── _Sidebar.md
+│   ├── Getting-Started.md
+│   └── VTable-ABI.md
+├── .gitignore
+├── Cargo.toml
+├── LICENSE
+└── README.md
+```
 
-## How It Works
+## Building
 
-When Source 2 Workshop Tools (`-tools`) starts on Windows x64, the engine scans `game/bin/win64/tools/` for tool DLLs and queries their exported `CreateInterface` symbol for `"ToolSystem2_001"`.
+Requires Rust 1.85+ (Edition 2024).
 
-This template provides:
-1. **`ToolSystem2VTable`** ([`src/tool_system.rs`](src/tool_system.rs)) — the 17-slot C ABI vtable (`+0x00`..`+0x80`).
-2. **`ToolPlugin` trait** — safe Rust lifecycle hooks (`on_connect`, `on_init`, `on_init_tool`, `on_tool_request`, `on_frame`, `has_unsaved_changes`, `on_shutdown`).
-3. **`export_tool_system!(YourPlugin)` macro** — generates the static vtable, singleton object, and `CreateInterface` DLL export automatically.
+```bash
+# Debug build
+cargo build
 
-## Prerequisites
+# Release DLL (target/release/source2_toolsystem2_template.dll)
+cargo build --release
 
-- Windows x64 (`x86_64-pc-windows-msvc`)
-- [Rust toolchain](https://rustup.rs/) (stable)
-- Source 2 Workshop Tools installed (e.g., Dota 2 Workshop Tools)
+# Run tests
+cargo test
 
-## Quick Start
+# Generate API documentation
+cargo doc --no-deps --open
+```
+
+## Installing into Source 2 Workshop Tools
 
 1. Build the release DLL:
-   ```powershell
+   ```bash
    cargo build --release
    ```
-2. Copy the compiled DLL into your game's `tools/` directory:
+2. Copy `target/release/source2_toolsystem2_template.dll` to your Source 2 tools directory, for example:
    ```text
-   <GameRoot>/game/bin/win64/tools/source2_toolsystem2_template.dll
+   game/bin/win64/tools/source2_toolsystem2_template.dll
    ```
-3. Launch the game in Workshop Tools mode (`-tools`).
-   The engine will automatically load the DLL via `CreateInterface("ToolSystem2_001")` without any external injector.
+   *(or `game/dota2_addons/<addon>/bin/win64/tools/` depending on your game/addon setup).*
+3. Launch the game with `-tools`. The engine will call `CreateInterface("ToolSystem2_001", &rc)` on startup.
 
-## Extending the Template
+## Documentation
 
-Open [`src/lib.rs`](src/lib.rs) and extend `ExamplePlugin` (or create your own struct implementing `ToolPlugin`):
-
-- **`on_init_tool`**: Initialize background threads, local HTTP/IPC servers, or file loggers on first activation.
-- **`on_tool_request`**: Respond when the user clicks or focuses the tool in the editor UI.
-- **`on_frame`**: Runs once per editor frame on the main thread — ideal for draining cross-thread job queues safely.
-- **`on_shutdown`**: Stop background threads and release resources cleanly before the editor exits.
-
-## Limitations
-
-- **Windows x64 (`win64`) + `-tools` only:** Standard game clients (without `-tools`) and Dedicated Servers do not load Workshop Tools plugins from `game/bin/win64/tools/`.
-- **No built-in UI/engine bindings:** This template intentionally ships only the `ToolSystem2_001` interface so you can add your own dependencies (e.g., logging, RPC/MCP, or UI integrations) as needed.
+- [GitHub Wiki](https://github.com/dEN5-tech/source2_toolsystem2_template/wiki) (source pages in [`wiki/`](wiki/))
+- [Architecture & ABI Reference](docs/ARCHITECTURE.md)
+- Rustdoc: run `cargo doc --no-deps --open`
 
 ## License
 
-Dual-licensed under [MIT](LICENSE) or Apache-2.0.
+[MIT](LICENSE)
